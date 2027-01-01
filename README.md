@@ -57,3 +57,12 @@ python3 -m pytest tests -q
 
 Heuristic classifier today; Jev-shaped local decision model is the planned
 replacement behind the same JSON schema.
+
+
+## Goose integration note
+
+Goose strips `PYTHONPATH` from MCP extension env and spawns stdio servers
+in the home directory. Working config: full path to `python.exe` as `cmd`,
+and the `stu` package copied into the home directory so
+`-m stu.mcp_server` resolves. Verified live 2026-12-31: qwen3:8b called
+`judge_intake`, route `approval_card`, risk 0.9191.
